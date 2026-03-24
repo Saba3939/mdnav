@@ -8,19 +8,7 @@ npx mdnav [directory]
 
 ## スクリーンショット
 
-```
-┌─ my-vault ──────────────┐ ┌─ README ─────────────────────────────┐
-│ ▾ docs                  │ │                                        │
-│   ▶ getting-started     │ │  # Getting Started                     │
-│   ▶ api-reference       │ │                                        │
-│ ▾ notes                 │ │  Welcome to the docs.                  │
-│   ▶ 2024-01-01          │ │  See [API Reference](docs/api.md)      │
-│ ▶ README                │ │  or [[notes/2024-01-01]].              │
-│                          │ │                                        │
-│                          │ │  2 links  (l)                         │
-└──────────────────────────┘ └────────────────────────────────────────┘
-[tree]  README.md     j/k スクロール  d/u 半ページ  l リンク  Tab 切替  q 終了
-```
+![screenshot](assets/screenshot.png)
 
 ## インストール
 
