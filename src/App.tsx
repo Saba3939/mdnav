@@ -17,14 +17,15 @@ export function App({ rootDir }: Props) {
   const treeWidth = 32;
   // ツリー高さ: 全体 - ステータスバー3 - ツリーボーダー2 - タイトル1 - marginTop1
   const treeHeight = totalRows - 7;
-  // ビューア幅: 全体 - ツリーペイン - ビューアボーダー2 - paddingX2
-  const viewerWidth = totalCols - treeWidth - 4;
+  // ビューア幅: ツリー非表示時は全幅、表示時はツリー分を引く
+  const viewerWidth = treeVisible ? totalCols - treeWidth - 4 : totalCols - 4;
   // ビューア高さ: 全体 - ステータスバー3 - ビューアボーダー2 - ヘッダー1
   const viewerHeight = totalRows - 6;
   const { tree, loading, error } = useFileTree(rootDir);
   const [activePane, setActivePane] = useState<"tree" | "viewer">("tree");
   const [treeIndex, setTreeIndex] = useState(0);
   const [collapsedDirs, setCollapsedDirs] = useState<Set<string>>(new Set());
+  const [treeVisible, setTreeVisible] = useState(true);
 
   // ツリー読み込み完了時に全ディレクトリを折り畳んだ状態にする
   useEffect(() => {
@@ -64,7 +65,18 @@ export function App({ rootDir }: Props) {
     }
 
     if (key.tab) {
-      setActivePane((p) => (p === "tree" ? "viewer" : "tree"));
+      if (treeVisible) {
+        setActivePane((p) => (p === "tree" ? "viewer" : "tree"));
+      }
+      return;
+    }
+
+    if (input === "b") {
+      setTreeVisible((v) => {
+        if (v) setActivePane("viewer"); // 非表示にするときビューアにフォーカス
+        else setActivePane("tree");     // 表示するときツリーにフォーカス
+        return !v;
+      });
       return;
     }
 
@@ -122,29 +134,31 @@ export function App({ rootDir }: Props) {
   return (
     <Box flexDirection="column" height={totalRows}>
       <Box height={totalRows - 3}>
-        {/* 左ペイン: ファイルツリー */}
-        <Box
-          width={32}
-          flexDirection="column"
-          borderStyle="single"
-          borderColor={activePane === "tree" ? "blue" : "gray"}
-          paddingX={1}
-          overflow="hidden"
-        >
-          <Text bold color={activePane === "tree" ? "blue" : "gray"}>
-            {rootDir.split("/").pop() ?? rootDir}
-          </Text>
-          <Box marginTop={1}>
-            <FileTree
-              nodes={tree}
-              selectedIndex={treeIndex}
-              flatList={flatAll}
-              focused={activePane === "tree"}
-              visibleHeight={treeHeight}
-              collapsedDirs={collapsedDirs}
-            />
+        {/* 左ペイン: ファイルツリー（b で表示/非表示） */}
+        {treeVisible && (
+          <Box
+            width={32}
+            flexDirection="column"
+            borderStyle="single"
+            borderColor={activePane === "tree" ? "blue" : "gray"}
+            paddingX={1}
+            overflow="hidden"
+          >
+            <Text bold color={activePane === "tree" ? "blue" : "gray"}>
+              {rootDir.split("/").pop() ?? rootDir}
+            </Text>
+            <Box marginTop={1}>
+              <FileTree
+                nodes={tree}
+                selectedIndex={treeIndex}
+                flatList={flatAll}
+                focused={activePane === "tree"}
+                visibleHeight={treeHeight}
+                collapsedDirs={collapsedDirs}
+              />
+            </Box>
           </Box>
-        </Box>
+        )}
 
         {/* 右ペイン: ビューア */}
         <Box flexGrow={1} flexDirection="column" overflow="hidden">
