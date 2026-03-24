@@ -17,8 +17,6 @@ export function App({ rootDir }: Props) {
   const treeWidth = 32;
   // ツリー高さ: 全体 - ステータスバー3 - ツリーボーダー2 - タイトル1 - marginTop1
   const treeHeight = totalRows - 7;
-  // ビューア幅: ツリー非表示時は全幅、表示時はツリー分を引く
-  const viewerWidth = treeVisible ? totalCols - treeWidth - 4 : totalCols - 4;
   // ビューア高さ: 全体 - ステータスバー3 - ビューアボーダー2 - ヘッダー1
   const viewerHeight = totalRows - 6;
   const { tree, loading, error } = useFileTree(rootDir);
@@ -26,6 +24,8 @@ export function App({ rootDir }: Props) {
   const [treeIndex, setTreeIndex] = useState(0);
   const [collapsedDirs, setCollapsedDirs] = useState<Set<string>>(new Set());
   const [treeVisible, setTreeVisible] = useState(true);
+  // ビューア幅: ツリー非表示時は全幅、表示時はツリー分を引く
+  const viewerWidth = treeVisible ? totalCols - treeWidth - 4 : totalCols - 4;
 
   // ツリー読み込み完了時に全ディレクトリを折り畳んだ状態にする
   useEffect(() => {

@@ -428,13 +428,13 @@ function App({ rootDir }) {
   const totalCols = process.stdout.columns ?? 80;
   const treeWidth = 32;
   const treeHeight = totalRows - 7;
-  const viewerWidth = treeVisible ? totalCols - treeWidth - 4 : totalCols - 4;
   const viewerHeight = totalRows - 6;
   const { tree, loading, error } = useFileTree(rootDir);
   const [activePane, setActivePane] = useState4("tree");
   const [treeIndex, setTreeIndex] = useState4(0);
   const [collapsedDirs, setCollapsedDirs] = useState4(/* @__PURE__ */ new Set());
   const [treeVisible, setTreeVisible] = useState4(true);
+  const viewerWidth = treeVisible ? totalCols - treeWidth - 4 : totalCols - 4;
   useEffect3(() => {
     if (tree.length === 0) return;
     const dirs = /* @__PURE__ */ new Set();
